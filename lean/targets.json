@@ -24,6 +24,30 @@
           "value": "该猜想询问对刘维尔函数的交错和加上二次特征权重后，能否逐点确定其符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff equal to the stated threshold is included. Nonintegral cutoffs keep precisely the indices through their floor. The count at one is zero and multiples of eleven contribute zero.",
+        "correspondence": {
+          "conclusion": "The resulting integer weighted sum is strictly greater than zero for each admissible real cutoff.",
+          "correspondence": "Addition and subtraction of the multiplicity give equal parity. The inclusive interval through the natural floor gives the required positive indices, and the three residue branches implement the character of the fixed discriminant.",
+          "definitions": "The source sums a sign given by the parity of the index minus the total prime-factor multiplicity, times the Kronecker symbol with numerator minus eleven. Lean uses the multiplicity function and the equivalent quadratic character modulo eleven.",
+          "hypotheses": "The cutoff is real and at least seven hundred seventy-one thousand eight hundred sixty-two. The indices are the positive integers at or below that cutoff.",
+          "reviewer": "site-review-fi3FgNTaIuyafXyX9nqy3gbzFDaibR0blJ0_71xnkr4",
+          "scope": "The target covers the entire separately stated minus eleven clause of Conjecture One dot Three. Sun supplies distinct sign assertions for the other listed discriminants.",
+          "source_statement": "On page nine of the thirteenth arXiv version, Sun explicitly conjectures strict positivity for discriminant minus eleven at every real cutoff at or above the printed threshold."
+        },
+        "dependencies": "The Lean target imports Mathlib for its prime-factor count, finite interval, natural floor and integer arithmetic. Quadratic reciprocity and the supplement at two justify the character lookup in the source correspondence.",
+        "domains": "The cutoff has real type. The summation index, floor and residue classes are natural numbers. The sign, character values and sum are integers.",
+        "evidence": {
+          "audit_sha256": "da68ae32a5432c8bd40202d8acb236dd7edcaa43e7346629ea559bbd8bc6f74d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00dfe8a5177651baeac3164031f09c5fb763f428d589b3723aa860196372ee0b"
+        },
+        "nonvacuity": "The real cutoff equal to the threshold satisfies the hypothesis, as does the threshold plus one half. The interval contains the index one at every admissible cutoff.",
+        "preparer": "site-publication-d5ccbc0beee470a2b3e7eeba5553bf032416902c",
+        "reviewer": "site-review-fi3FgNTaIuyafXyX9nqy3gbzFDaibR0blJ0_71xnkr4",
+        "source_sha256": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a",
+        "target_digest": "fd013626d01e736b10fd5276c838e43ed30e67e2113ad11a9911b3e9de26f425"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "d5ccbc0beee470a2b3e7eeba5553bf032416902c",
         "sha256": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd013626d01e736b10fd5276c838e43ed30e67e2113ad11a9911b3e9de26f425"
     }
   }

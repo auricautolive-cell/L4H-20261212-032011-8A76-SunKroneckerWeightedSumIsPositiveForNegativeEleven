@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The integer one has an empty prime factorization, so its count is zero and the sign term at one is minus one.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The integer power of minus one has the manuscript sign because adding and subtracting the multiplicity yield the same parity.",
+      "definitions": "The Mathlib cardFactors function counts prime factors with multiplicity, which is the capital Omega in the paper and manuscript.",
+      "dependencies": "Mathlib supplies the multiplicity count and integer powers. The comparison uses the fact that twice an integer is even.",
+      "hypotheses": "Every index used in the sum lies in the positive natural interval, where prime-factor multiplicities are defined by ordinary factorization.",
+      "nonvacuity": "The index one lies in the sum at every permitted cutoff, and a prime square provides an example where multiplicity counts both factors.",
+      "quantifiers": "The prime-factor count is evaluated at every positive summation index, including one.",
+      "scope_and_credit": "Sun defines capital Omega as a count with multiplicity on page one and uses it in the conjectural sum on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integral cutoff includes its final index. Between consecutive integers the upper natural endpoint remains the lower of the two.",
+      "clause": "finite-weighted-sum",
+      "conclusion": "The finite Lean sum equals the paper’s specialized weighted sum term by term after identifying the sign parity and the character.",
+      "definitions": "The closed finite natural interval from one to the natural floor enumerates the summands, each an integer sign times the character.",
+      "dependencies": "Mathlib supplies the inclusive finite interval, natural floor, finite sum and integer multiplication used in the encoding.",
+      "hypotheses": "The threshold makes the cutoff positive, so the natural floor agrees with the ordinary floor and preserves the upper cutoff for natural indices.",
+      "nonvacuity": "Every admissible real cutoff yields a nonempty interval, and its summand at one has sign minus one and character value one.",
+      "quantifiers": "For each real cutoff under consideration, the term is summed over exactly the positive integers no greater than that cutoff.",
+      "scope_and_credit": "The displayed sum is Sun’s general definition on page nine specialized to minus eleven, with the positive-index convention made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The character at one is one. The branch for the zero residue handles all positive multiples of eleven, and both characters take minus one at two.",
+      "clause": "kronecker-character",
+      "conclusion": "The Lean branches return zero on multiples of eleven, one on nonzero square classes and minus one on all other classes.",
+      "definitions": "The Kronecker symbol with numerator minus eleven is the quadratic character modulo eleven. Its nonzero square classes are one, three, four, five and nine.",
+      "dependencies": "Quadratic reciprocity, the supplement for the prime two and multiplicativity in the positive denominator give the lookup from the Kronecker symbol.",
+      "hypotheses": "The fixed discriminant minus eleven is one modulo four. Reciprocity gives the character identity on odd primes, and the supplement at two gives it at the even prime.",
+      "nonvacuity": "All residue classes occur on positive integers, for example one, two and eleven exercise the positive, negative and zero branches.",
+      "quantifiers": "The character is evaluated on each positive integer in the sum, and its value is determined by the residue modulo eleven.",
+      "scope_and_credit": "Sun specifies the Kronecker weight on page nine. The residue-class rule is the equivalent form used to encode his fixed discriminant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality at the threshold includes equality, and the strict conclusion excludes a zero sum at any admissible cutoff.",
+      "clause": "strict-positivity-at-real-cutoffs",
+      "conclusion": "The final relation compares zero strictly below the sum, which matches the printed strict positivity assertion.",
+      "definitions": "The integer sum is the positive-index parity-weighted sum with the quadratic character of discriminant minus eleven.",
+      "dependencies": "The target uses only Mathlib and the local character definition. This source comparison uses the definition of the weighted sum and the stated threshold.",
+      "hypotheses": "The cutoff is at least seven hundred seventy-one thousand eight hundred sixty-two, with no upper bound on its size.",
+      "nonvacuity": "The threshold itself and the threshold plus one half satisfy the premise. A single admissible cutoff with a nonpositive sum would refute this universal claim.",
+      "quantifiers": "Lean universally quantifies real cutoffs and uses the threshold as an implication hypothesis, preserving the scope over every cutoff from the threshold onward.",
+      "scope_and_credit": "The strict sign and numerical cutoff are the separately printed minus eleven assertion of Conjecture One dot Three, credited to Zhi-Wei Sun.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00dfe8a5177651baeac3164031f09c5fb763f428d589b3723aa860196372ee0b",
+  "repository": "lean4human/L4H-20261212-032011-8A76-SunKroneckerWeightedSumIsPositiveForNegativeEleven",
+  "reviewer_operation": "site-review-fi3FgNTaIuyafXyX9nqy3gbzFDaibR0blJ0_71xnkr4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source and target cover Sun’s entire separately stated minus eleven assertion on page nine. The anchors account for the multiplicity count, both endpoints of the positive-integer summation, the sign and Kronecker character, the inclusive real cutoff threshold and the strict positive conclusion. The other discriminants have their own sign assertions. The page-eight computation remark supplies the motivation for the conjecture.",
+  "source_digest": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a",
+  "target_id": "proposition"
+}
