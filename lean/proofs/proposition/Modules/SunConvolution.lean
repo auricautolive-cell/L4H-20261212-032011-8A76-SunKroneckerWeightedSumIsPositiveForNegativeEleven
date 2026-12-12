@@ -1,4 +1,5 @@
 import SunCharacter
+import Mathlib.Tactic.Linarith
 
 open scoped BigOperators
 open ArithmeticFunction
