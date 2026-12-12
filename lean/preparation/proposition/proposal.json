@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\Omega(n)$ count the prime factors of $n$ with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_{-11}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{-11}{n}\\right).\n$$",
+      "id": "finite-weighted-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n) * chi n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum ranges over positive integers $n$. As a function of $n$, the Kronecker symbol $\\left(\\frac{-11}{n}\\right)$ is the quadratic character modulo $11$. It is $0$ on residue class $0$, $1$ on residue classes $1,3,4,5,9$, and $-1$ on the other classes modulo $11$.",
+      "id": "kronecker-character",
+      "lean_fragment": "let chi : ℕ → ℤ := fun n =>\n    let r := n % 11\n    if r = 0 then 0\n    else if r ∈ ({1, 3, 4, 5, 9} : Finset ℕ) then 1\n    else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $S_{-11}(x)>0$ for every real $x\\ge 771862$.",
+      "id": "strict-positivity-at-real-cutoffs",
+      "lean_fragment": "∀ x : ℝ, (771862 : ℝ) ≤ x →\n    0 < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5ccbc0beee470a2b3e7eeba5553bf032416902c",
+  "reading": {
+    "en": {
+      "contribution": "This entry asks whether the sum weighted by the character for discriminant minus eleven is strictly positive at every real cutoff from seven hundred seventy-one thousand eight hundred sixty-two onward, including the cutoff itself.",
+      "credit": "Zhi-Wei Sun posed this assertion in Conjecture One dot Three on page nine of the thirteenth arXiv version of On a Pair of Zeta Functions. The preceding page attributes the conjecture to his computation.",
+      "motivation": "Sun introduced a quadratic character twist of the alternating Liouville sum and used computation to formulate sign conjectures for specific discriminants.",
+      "statement": "For each positive integer $n$, let $\\Omega(n)$ count the prime factors of $n$ with multiplicity, with $\\Omega(1)=0$. For real $x$, define\n\n$$\nS_{-11}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{-11}{n}\\right).\n$$\n\nHere $\\left(\\frac{-11}{n}\\right)$ is the Kronecker symbol. Prove or disprove that $S_{-11}(x)>0$ for every real $x\\ge 771862$.",
+      "title": "Sun’s positivity conjecture for the Kronecker-weighted sum of discriminant negative eleven"
+    },
+    "zh": {
+      "contribution": "本题问判别式负十一的二次特征加权和是否对七十七万一千八百六十二及以上的每个实数截点都严格为正。",
+      "credit": "孙智伟在《一对泽塔函数》的第十三版预印本第九页猜想一点三中提出此断言，并在前一页说明该猜想源于他的计算。",
+      "motivation": "孙智伟在交错刘维尔函数和中引入二次特征权重，并依据计算对若干具体判别式提出符号猜想。",
+      "statement": "对每个正整数 $n$，令 $\\Omega(n)$ 为 $n$ 的素因子总数，按重数计，并取 $\\Omega(1)=0$。对实数 $x$ 定义\n\n$$\nS_{-11}(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{-11}{n}\\right).\n$$\n\n其中 $\\left(\\frac{-11}{n}\\right)$ 为 Kronecker 符号。证明或否证，对每个实数 $x\\ge 771862$ 都有 $S_{-11}(x)>0$。",
+      "title": "孙智伟的判别式负十一 Kronecker 加权和正性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-032011-8A76-SunKroneckerWeightedSumIsPositiveForNegativeEleven",
+  "review_scope": {
+    "boundary_cases": "The cutoff equal to the stated threshold is included. Nonintegral cutoffs keep precisely the indices through their floor. The count at one is zero and multiples of eleven contribute zero.",
+    "correspondence": {
+      "conclusion": "The resulting integer weighted sum is strictly greater than zero for each admissible real cutoff.",
+      "correspondence": "Addition and subtraction of the multiplicity give equal parity. The inclusive interval through the natural floor gives the required positive indices, and the three residue branches implement the character of the fixed discriminant.",
+      "definitions": "The source sums a sign given by the parity of the index minus the total prime-factor multiplicity, times the Kronecker symbol with numerator minus eleven. Lean uses the multiplicity function and the equivalent quadratic character modulo eleven.",
+      "hypotheses": "The cutoff is real and at least seven hundred seventy-one thousand eight hundred sixty-two. The indices are the positive integers at or below that cutoff.",
+      "reviewer": "site-review-fi3FgNTaIuyafXyX9nqy3gbzFDaibR0blJ0_71xnkr4",
+      "scope": "The target covers the entire separately stated minus eleven clause of Conjecture One dot Three. Sun supplies distinct sign assertions for the other listed discriminants.",
+      "source_statement": "On page nine of the thirteenth arXiv version, Sun explicitly conjectures strict positivity for discriminant minus eleven at every real cutoff at or above the printed threshold."
+    },
+    "dependencies": "The Lean target imports Mathlib for its prime-factor count, finite interval, natural floor and integer arithmetic. Quadratic reciprocity and the supplement at two justify the character lookup in the source correspondence.",
+    "domains": "The cutoff has real type. The summation index, floor and residue classes are natural numbers. The sign, character values and sum are integers.",
+    "nonvacuity": "The real cutoff equal to the threshold satisfies the hypothesis, as does the threshold plus one half. The interval contains the index one at every admissible cutoff.",
+    "preparer": "site-publication-d5ccbc0beee470a2b3e7eeba5553bf032416902c",
+    "reviewer": "site-review-fi3FgNTaIuyafXyX9nqy3gbzFDaibR0blJ0_71xnkr4",
+    "source_sha256": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a",
+    "target_digest": "fd013626d01e736b10fd5276c838e43ed30e67e2113ad11a9911b3e9de26f425"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, the strict positivity assertion for discriminant negative eleven.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this case and describes the conjecture as based on computation.",
+    "revision": "d5ccbc0beee470a2b3e7eeba5553bf032416902c",
+    "sha256": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a"
+  },
+  "source_digest": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a",
+  "sources": {
+    "README.md": {
+      "sha256": "0f55c7d50fd1eabcafa1d44806649c567d25aac322976dfd037faacda13fe48a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let chi : ℕ → ℤ := fun n =>\n    let r := n % 11\n    if r = 0 then 0\n    else if r ∈ ({1, 3, 4, 5, 9} : Finset ℕ) then 1\n    else -1\n  ∀ x : ℝ, (771862 : ℝ) ≤ x →\n    0 < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n) * chi n)\n",
+    "state": "preparing",
+    "target_digest": "fd013626d01e736b10fd5276c838e43ed30e67e2113ad11a9911b3e9de26f425"
+  },
+  "target_id": "proposition"
+}
