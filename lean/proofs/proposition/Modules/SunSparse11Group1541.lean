@@ -1,3 +1,4 @@
+import SunSparse11Group1349
 import SunData11
 import SunSupported
 
@@ -1792,5 +1793,18 @@ theorem rows11B1685 (i : ℕ) (hlo : 1685 ≤ i) (hhi : i ≤ 1732)
   · exact step11_1730
   · exact step11_1731
   · exact step11_1732
+
+theorem prefixRows11Through1732 (i : ℕ) (hi : 0 < i) (hend : i ≤ 1732)
+    (hs : chi11 i ≠ 0) :
+    table11 (3349673 / i) = groupedStep chi11 11 table11 (3349673 / i) := by
+  by_cases hprev : i ≤ 1540
+  · exact prefixRows11Through1540 i hi hprev hs
+  by_cases h1588 : i ≤ 1588
+  · exact rows11B1541 i (by omega) h1588 hs
+  by_cases h1636 : i ≤ 1636
+  · exact rows11B1589 i (by omega) h1636 hs
+  by_cases h1684 : i ≤ 1684
+  · exact rows11B1637 i (by omega) h1684 hs
+  exact rows11B1685 i (by omega) hend hs
 
 end SunSum

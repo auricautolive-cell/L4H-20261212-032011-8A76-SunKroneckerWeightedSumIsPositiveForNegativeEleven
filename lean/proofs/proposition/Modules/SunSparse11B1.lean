@@ -1,3 +1,4 @@
+import SunSmall11
 import SunData11
 import SunSupported
 
@@ -359,5 +360,10 @@ theorem rows11B1 (i : ℕ) (hlo : 1 ≤ i) (hhi : i ≤ 4)
   · exact step11_2
   · exact step11_3
   · exact step11_4
+
+theorem prefixRows11Through4 (i : ℕ) (hi : 0 < i) (hend : i ≤ 4)
+    (hs : chi11 i ≠ 0) :
+    table11 (3349673 / i) = groupedStep chi11 11 table11 (3349673 / i) := by
+  exact rows11B1 i (by omega) hend hs
 
 end SunSum
